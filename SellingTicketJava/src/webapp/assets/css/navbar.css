@@ -1,0 +1,70 @@
+/* Navbar enhancements */
+.navbar-glass {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.navbar-glass.scrolled {
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+.nav-link {
+    position: relative;
+    padding: 0.5rem 1rem !important;
+    border-radius: 12px;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 60%;
+}
+.nav-language-switch {
+    border-radius: 12px;
+    min-width: 186px;
+}
+.nav-language-switch .form-select {
+    font-size: 0.78rem;
+    font-weight: 500;
+    min-height: 32px;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+.nav-language-switch .form-select:focus {
+    box-shadow: none;
+}
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.nav-cta {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 12px !important;
+}
+.nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
+}
+.nav-cta::after {
+    display: none;
+}
+
+/* Language switcher is handled by i18n.js — no external widget required. */
